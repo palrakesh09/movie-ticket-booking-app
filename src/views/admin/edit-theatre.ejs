@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2>Manage Theatres</h2>
+    </div>
+
+    <div class="auth-container" style="min-height: auto; margin-bottom: 40px;">
+        <div class="glass-panel" style="width: 100%; max-width: 600px; padding: 30px; margin: 0 auto;">
+            <h3 style="margin-bottom: 20px;">Edit Theatre</h3>
+            <form method="POST" action="/admin/edit-theatre/<%= theatre._id %>" style="display: flex; flex-direction: column; gap: 15px;">
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Theatre Name</label>
+                    <input type="text" name="name" value="<%= theatre.name %>" required />
+                </div>
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Location</label>
+                    <input type="text" name="location" value="<%= theatre.location %>" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Update Theatre</button>
+            </form>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

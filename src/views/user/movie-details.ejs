@@ -1,0 +1,120 @@
+<%- include('../partials/header') %>
+
+<div class="movie-hero">
+
+    <img 
+        src="<%= movie.posterUrl || 'https://picsum.photos/seed/' + movie._id + '/512/768' %>"
+        alt="<%= movie.title %>"
+        class="movie-poster"
+        style="object-fit:cover; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);"
+        onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=<%= encodeURIComponent(movie.title) %>&background=random&color=fff&size=512';"
+    >
+
+    <div class="movie-info">
+
+        <h1><%= movie.title %></h1>
+
+        <div class="movie-meta">
+
+            <span><%= movie.language %></span> &bull;
+
+            <span><%= movie.duration %> min</span> &bull;
+
+            <span><%= movie.genre || 'Action / Drama' %></span>
+
+        </div>
+
+        <p class="movie-desc">
+            <%= movie.description || ('Experience the cinematic masterpiece ' + movie.title + '.') %>
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="shows-section">
+
+<h2>Select a Showtime</h2>
+
+<% if (shows && shows.length > 0) { %>
+
+<%
+/* Group shows by theatre */
+let showsByTheatre = {};
+
+shows.forEach(function(s){
+
+    if(s.theatre){
+
+        let tId = s.theatre._id.toString();
+
+        if(!showsByTheatre[tId]){
+
+            showsByTheatre[tId] = {
+                theatre: s.theatre,
+                times: []
+            };
+
+        }
+
+        showsByTheatre[tId].times.push(s);
+
+    }
+
+});
+%>
+
+
+<% for(let tId in showsByTheatre) { %>
+
+<div class="glass-panel theatre-group">
+
+    <h3>
+        <%= showsByTheatre[tId].theatre.name %> 
+        - 
+        <%= showsByTheatre[tId].theatre.location %>
+    </h3>
+
+    <div class="show-times">
+
+        <% showsByTheatre[tId].times.forEach(function(s){ %>
+
+        <%
+            let d = new Date(s.showTime);
+            let timeString = d.toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        %>
+
+        <div 
+            class="show-time-btn"
+            onclick="window.location.href='/booking/select-seats/<%= s._id %>'"
+        >
+
+            <span class="time"><%= timeString %></span>
+
+            <span class="type">
+                <%= s.screen ? s.screen.name : 'Standard' %>
+            </span>
+
+        </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+<% } %>
+
+<% } else { %>
+
+<p>No shows scheduled for this movie yet.</p>
+
+<% } %>
+
+</div>
+
+<%- include('../partials/footer') %>

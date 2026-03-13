@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2>Manage Screens</h2>
+    </div>
+
+    <div class="auth-container" style="min-height: auto; margin-bottom: 40px;">
+        <div class="glass-panel" style="width: 100%; max-width: 600px; padding: 30px; margin: 0 auto;">
+            <h3 style="margin-bottom: 20px;">Edit Screen</h3>
+            <form method="POST" action="/admin/edit-screen/<%= screen._id %>" style="display: flex; flex-direction: column; gap: 15px;">
+
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Select Theatre</label>
+                    <select name="theatre" required>
+                        <% if (theatres) { %>
+                            <% theatres.forEach(t=> { %>
+                                <option value="<%= t._id %>" <%= String(t._id) === String(screen.theatre) ? 'selected' : '' %>>
+                                    <%= t.name %> (<%= t.location %>)
+                                </option>
+                                <% }) %>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <div class="input-group" style="flex: 1; margin-bottom: 0;">
+                        <label>Screen Name</label>
+                        <input type="text" name="name" value="<%= screen.name %>" required />
+                    </div>
+                    <div class="input-group" style="flex: 1; margin-bottom: 0;">
+                        <label>Total Seats</label>
+                        <input type="number" name="totalSeats" value="<%= screen.totalSeats %>" required />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Update Screen</button>
+            </form>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

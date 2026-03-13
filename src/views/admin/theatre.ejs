@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2>Manage Theatres</h2>
+    </div>
+
+    <div class="auth-container" style="min-height: auto; margin-bottom: 40px;">
+        <div class="glass-panel" style="width: 100%; max-width: 600px; padding: 30px; margin: 0 auto;">
+            <h3 style="margin-bottom: 20px;">Add New Theatre</h3>
+            <form method="POST" action="/admin/add-theatre" style="display: flex; flex-direction: column; gap: 15px;">
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Theatre Name</label>
+                    <input type="text" name="name" placeholder="E.g., PVR Cinemas" required />
+                </div>
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Location</label>
+                    <input type="text" name="location" placeholder="E.g., City Mall, New Delhi" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Add Theatre</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Theatre Name</th>
+                    <th>Location</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (theatres && theatres.length> 0) { %>
+                    <% theatres.forEach(theatre=> { %>
+                        <tr>
+                            <td><strong>
+                                    <%= theatre.name %>
+                                </strong></td>
+                            <td>
+                                <%= theatre.location %>
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 10px;">
+                                    <a href="/admin/edit-theatre/<%= theatre._id %>" class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem;">Edit</a>
+                                    <form action="/admin/delete-theatre/<%= theatre._id %>" method="POST" style="margin: 0;">
+                                        <button type="submit" class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem; background-color: #dc3545; border-color: #dc3545;">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="3" style="text-align: center;">No theatres found.</td>
+                                </tr>
+                                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <%- include('../partials/footer') %>

@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+    <div class="section-title">Now Showing</div>
+
+    <% if (movies && movies.length> 0) { %>
+        <div class="movies-grid">
+            <% movies.forEach(function(movie) { %>
+                <div class="movie-card" onclick="window.location.href='/movie/<%= movie._id %>'" style="transition: transform 0.3s ease, box-shadow 0.3s ease; border-radius: 12px; overflow: hidden; background: #1a1a1a; box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                    <img src="<%= movie.posterUrl || 'https://picsum.photos/seed/' + movie._id + '/512/768' %>"
+                        alt="<%= movie.title %>" style="object-fit: cover; width: 100%; height: 100%; transition: transform 0.5s ease;"
+                        onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"
+                        onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=<%= encodeURIComponent(movie.title) %>&background=random&color=fff&size=512';">
+                    <div class="movie-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.6) 50%, transparent); padding: 25px 20px;">
+                        <div class="movie-meta" style="margin-bottom: 8px; font-weight: 500; font-size: 0.85rem; color: #f1c40f;">
+                            <%= movie.language %> • <%= movie.duration %> min
+                        </div>
+                        <h3 style="margin-bottom: 5px; font-size: 1.4rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
+                            <%= movie.title %>
+                        </h3>
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: #ccc;">
+                            <%= movie.genre || 'Action / Drama' %>
+                        </p>
+                        <a href="/movie/<%= movie._id %>" class="btn btn-primary"
+                            style="width: 100%; border-radius: 8px; font-weight: bold; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(229, 9, 20, 0.4);">Book Now</a>
+                    </div>
+                </div>
+                <% }); %>
+        </div>
+        <% } else { %>
+            <div class="glass-panel" style="padding: 40px; text-align: center;">
+                <h3 style="margin-bottom: 10px;">No movies playing</h3>
+                <p>Check back later for new releases!</p>
+            </div>
+            <% } %>
+
+                <%- include('../partials/footer') %>

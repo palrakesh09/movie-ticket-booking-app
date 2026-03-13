@@ -1,0 +1,98 @@
+<%- include('../partials/header') %>
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1>
+            <%= show.movie.title %>
+        </h1>
+        <p>
+            <%= show.theatre.name %> - <%= show.screen.name %> | <%= new Date(show.showTime).toLocaleString() %>
+        </p>
+    </div>
+
+    <div class="seat-legend">
+        <div class="legend-item">
+            <div class="legend-box available"></div> Available
+        </div>
+        <div class="legend-item">
+            <div class="legend-box selected"></div> Selected
+        </div>
+        <div class="legend-item">
+            <div class="legend-box booked"></div> Booked
+        </div>
+    </div>
+
+    <form action="/booking/create" method="POST" id="bookingForm">
+        <input type="hidden" name="showId" value="<%= show._id %>">
+
+        <div class="seat-map glass-panel" style="padding: 40px;">
+            <div class="screen">SCREEN THIS WAY</div>
+
+            <% const rows=['A', 'B' , 'C' , 'D' , 'E' , 'F' , 'G' ]; const cols=10; const tSeats=show.screen.totalSeats
+                || 70; let currentSeat=0; %>
+
+                <% for (let r=0; r < rows.length; r++) { %>
+                    <% for (let c=1; c <=cols; c++) { %>
+                        <% currentSeat++; if (currentSeat> tSeats) break;
+                            let seatLabel = rows[r] + c;
+                            let isBooked = bookedSeats.includes(seatLabel);
+                            %>
+                            <div class="seat <%= isBooked ? 'booked' : '' %>" data-seat="<%= seatLabel %>"
+                                onclick="toggleSeat(this, '<%= isBooked %>')">
+                                <%= seatLabel %>
+                            </div>
+                            <% } %>
+                                <% if (currentSeat> tSeats) break; %>
+                                    <% } %>
+        </div>
+
+        <!-- Hidden checkboxes for form submission -->
+        <div id="hiddenInputs"></div>
+
+        <div class="booking-summary glass-panel">
+            <h3>Selected Seats: <span id="seatCount">0</span></h3>
+            <p>Total Amount: ₹<span id="totalAmount">0</span> (<%= show.price %> per ticket)</p>
+            <button type="submit" class="btn btn-primary" id="checkoutBtn" disabled style="margin-top: 20px;">Proceed to
+                Checkout</button>
+        </div>
+    </form>
+
+    <script>
+        let selectedSeats = [];
+        const pricePerTicket = Number("<%= show.price || 150 %>");
+
+        function toggleSeat(seatEl, isBooked) {
+            if (isBooked === 'true') return;
+
+            const seatLabel = seatEl.getAttribute('data-seat');
+
+            if (seatEl.classList.contains('selected')) {
+                seatEl.classList.remove('selected');
+                selectedSeats = selectedSeats.filter(s => s !== seatLabel);
+            } else {
+                seatEl.classList.add('selected');
+                selectedSeats.push(seatLabel);
+            }
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            document.getElementById('seatCount').innerText = selectedSeats.length;
+            document.getElementById('totalAmount').innerText = selectedSeats.length * pricePerTicket;
+
+            const btn = document.getElementById('checkoutBtn');
+            btn.disabled = selectedSeats.length === 0;
+
+            const hiddenInputs = document.getElementById('hiddenInputs');
+            hiddenInputs.innerHTML = '';
+            selectedSeats.forEach(seat => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'seats[]';
+                input.value = seat;
+                hiddenInputs.appendChild(input);
+            });
+        }
+    </script>
+
+    <%- include('../partials/footer') %>

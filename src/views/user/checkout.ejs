@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+
+    <div class="auth-container">
+        <div class="glass-panel auth-card" style="max-width: 500px;">
+            <h2>Checkout Summary</h2>
+            <div style="text-align: left; margin-bottom: 30px;">
+                <p style="font-size: 1.2rem; margin-bottom: 5px; color: white;"><strong>
+                        <%= booking.show.movie.title %>
+                    </strong></p>
+                <p>
+                    <%= booking.show.theatre.name %>
+                </p>
+                <p>
+                    <%= new Date(booking.show.showTime).toLocaleString() %>
+                </p>
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;">
+                <p><strong>Seats:</strong>
+                    <%= booking.seats.join(', ') %></p>
+            <p style="font-size: 1.3rem; margin-top: 15px; color: var(--primary-accent);">
+                <strong>Total Amount: ₹<%= booking.totalAmount %></strong>
+            </p>
+        </div>
+        
+        <form action="/payment/process/<%= booking._id %>" method="POST">
+            <!-- Dummy payment form -->
+            <div class="input-group">
+                <label>Cardholder Name</label>
+                <input type="text" required placeholder="Name on card" value="<%= locals.user ? locals.user.name : '' %>">
+            </div>
+            <div class="input-group">
+                <label>Card Number</label>
+                <input type="text" required placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19">
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div class="input-group" style="flex: 1;">
+                    <label>Expiry</label>
+                    <input type="text" required placeholder="MM/YY">
+                </div>
+                <div class="input-group" style="flex: 1;">
+                    <label>CVV</label>
+                    <input type="password" required placeholder="123" maxlength="4">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Pay ₹<%= booking.totalAmount %> & Confirm</button>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

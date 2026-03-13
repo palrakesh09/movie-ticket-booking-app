@@ -1,0 +1,74 @@
+<%- include('../partials/header') %>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2>Manage Shows</h2>
+    </div>
+
+    <div class="auth-container" style="min-height: auto; margin-bottom: 40px;">
+        <div class="glass-panel" style="width: 100%; max-width: 600px; padding: 30px; margin: 0 auto;">
+            <h3 style="margin-bottom: 20px;">Edit Show Schedule</h3>
+            <form method="POST" action="/admin/edit-show/<%= show._id %>" style="display: flex; flex-direction: column; gap: 15px;">
+
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Movie</label>
+                    <select name="movie" required>
+                        <% if (movies) { %>
+                            <% movies.forEach(m=> { %>
+                                <option value="<%= m._id %>" <%= String(m._id) === String(show.movie) ? 'selected' : '' %>>
+                                    <%= m.title %>
+                                </option>
+                                <% }) %>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Theatre</label>
+                    <select name="theatre" required>
+                        <% if (theatres) { %>
+                            <% theatres.forEach(t=> { %>
+                                <option value="<%= t._id %>" <%= String(t._id) === String(show.theatre) ? 'selected' : '' %>>
+                                    <%= t.name %>
+                                </option>
+                                <% }) %>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Screen</label>
+                    <select name="screen" required>
+                        <% if (screens) { %>
+                            <% screens.forEach(s=> { %>
+                                <option value="<%= s._id %>" <%= String(s._id) === String(show.screen) ? 'selected' : '' %>>
+                                    <%= s.name %> (<%= s.theatre ? s.theatre.name : 'Unknown' %>)
+                                </option>
+                                <% }) %>
+                        <% } %>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <div class="input-group" style="flex: 1; margin-bottom: 0;">
+                        <label>Show Time</label>
+                        <% 
+                            // Format showTime for datetime-local input (YYYY-MM-DDThh:mm)
+                            let d = new Date(show.showTime);
+                            // Adjust for local timezone offset so it renders correctly for the user timezone
+                            d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+                            let showTimeStr = d.toISOString().slice(0,16);
+                        %>
+                        <input type="datetime-local" name="showTime" value="<%= showTimeStr %>" required />
+                    </div>
+                    <div class="input-group" style="flex: 1; margin-bottom: 0;">
+                        <label>Ticket Price (₹)</label>
+                        <input type="number" name="price" value="<%= show.price %>" required />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Update Show</button>
+            </form>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

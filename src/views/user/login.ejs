@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+
+    <div class="auth-container">
+        <div class="glass-panel auth-card">
+            <h2>Welcome Back</h2>
+            <% if (locals.error) { %>
+                <div
+                    style="color: var(--primary-accent); margin-bottom: 15px; background: rgba(229,9,20,0.1); padding: 10px; border-radius: 5px;">
+                    <%= error %>
+                </div>
+                <% } %>
+                    <form action="/auth/login" method="POST">
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <input type="email" name="email" required placeholder="Enter your email">
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" name="password" required placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Log In</button>
+                    </form>
+                    <div class="auth-links">
+                        <p>New here? <a href="/auth/register">Create an account</a></p>
+                    </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

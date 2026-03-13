@@ -1,0 +1,118 @@
+<%- include('../partials/header') %>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h2>Manage Shows</h2>
+    </div>
+
+    <div class="auth-container" style="min-height: auto; margin-bottom: 40px;">
+        <div class="glass-panel" style="width: 100%; max-width: 600px; padding: 30px; margin: 0 auto;">
+            <h3 style="margin-bottom: 20px;">Schedule New Show</h3>
+            <form method="POST" action="/admin/add-show" style="display: flex; flex-direction: column; gap: 15px;">
+
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Movie</label>
+                    <select name="movie" required>
+                        <option value="" disabled selected>-- Select Movie --</option>
+                        <% if (movies) { %>
+                            <% movies.forEach(m=> { %>
+                                <option value="<%= m._id %>">
+                                    <%= m.title %>
+                                </option>
+                                <% }) %>
+                                    <% } %>
+                    </select>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Theatre</label>
+                    <select name="theatre" required>
+                        <option value="" disabled selected>-- Select Theatre --</option>
+                        <% if (theatres) { %>
+                            <% theatres.forEach(t=> { %>
+                                <option value="<%= t._id %>">
+                                    <%= t.name %>
+                                </option>
+                                <% }) %>
+                                    <% } %>
+                    </select>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 0;">
+                    <label>Screen</label>
+                    <select name="screen" required>
+                        <option value="" disabled selected>-- Select Screen --</option>
+                        <% if (screens) { %>
+                            <% screens.forEach(s=> { %>
+                                <option value="<%= s._id %>">
+                                    <%= s.name %> (<%= s.theatre ? s.theatre.name : 'Unknown' %>)
+                                </option>
+                                <% }) %>
+                                    <% } %>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <div class="input-group" style="flex: 1; margin-bottom: 0;">
+                        <label>Show Time</label>
+                        <input type="datetime-local" name="showTime" required />
+                    </div>
+                    <div class="input-group" style="flex: 1; margin-bottom: 0;">
+                        <label>Ticket Price (₹)</label>
+                        <input type="number" name="price" placeholder="E.g., 250" required />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Schedule Show</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Movie</th>
+                    <th>Theatre & Screen</th>
+                    <th>Show Time</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (shows && shows.length> 0) { %>
+                    <% shows.forEach(show=> { %>
+                        <tr>
+                            <td><strong>
+                                    <%= show.movie ? show.movie.title : 'Unknown' %>
+                                </strong></td>
+                            <td>
+                                <%= show.theatre ? show.theatre.name : 'Unknown' %><br>
+                                    <span style="font-size: 0.8rem; color: #aaa;">
+                                        <%= show.screen ? show.screen.name : 'Unknown' %>
+                                    </span>
+                            </td>
+                            <td>
+                                <%= new Date(show.showTime).toLocaleString() %>
+                            </td>
+                            <td>₹<%= show.price %>
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 10px;">
+                                    <a href="/admin/edit-show/<%= show._id %>" class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem;">Edit</a>
+                                    <form action="/admin/delete-show/<%= show._id %>" method="POST" style="margin: 0;">
+                                        <button type="submit" class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem; background-color: #dc3545; border-color: #dc3545;">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="5" style="text-align: center;">No shows scheduled.</td>
+                                </tr>
+                                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <%- include('../partials/footer') %>

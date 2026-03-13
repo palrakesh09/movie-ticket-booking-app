@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+  <div class="auth-container">
+    <div class="glass-panel auth-card" style="max-width: 600px;">
+      <h2>Add Movie</h2>
+
+      <form method="POST" action="/admin/add-movie">
+        <div class="input-group">
+          <label>Movie Title</label>
+          <input type="text" name="title" placeholder="E.g., Inception" required />
+        </div>
+
+        <div style="display: flex; gap: 15px;">
+          <div class="input-group" style="flex: 1;">
+            <label>Language</label>
+            <input type="text" name="language" placeholder="English, Hindi, etc." required />
+          </div>
+          <div class="input-group" style="flex: 1;">
+            <label>Duration (mins)</label>
+            <input type="number" name="duration" placeholder="120" required />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Poster Image URL (Optional)</label>
+          <input type="url" name="posterUrl" placeholder="https://example.com/poster.jpg" />
+        </div>
+
+        <div class="input-group">
+          <label>Synopsis / Description</label>
+          <textarea name="description" placeholder="A brief summary of the movie..." rows="4"
+            style="width: 100%; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 12px 15px; font-family: inherit; font-size: 0.9rem; resize: vertical;"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Add Movie to
+          Catalog</button>
+      </form>
+    </div>
+  </div>
+
+  <%- include('../partials/footer') %>

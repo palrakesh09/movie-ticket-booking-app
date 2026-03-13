@@ -1,0 +1,8 @@
+<h2>Select Seats</h2>
+<div class="seats">
+  <% seats.forEach(seat => { %>
+    <button class="seat <%= seat.isBooked ? 'booked' : '' %>">
+      <%= seat.number %>
+    </button>
+  <% }) %>
+</div>

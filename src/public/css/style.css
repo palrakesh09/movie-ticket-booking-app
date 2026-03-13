@@ -1,0 +1,3 @@
+body { font-family: Arial; }
+.seat { padding: 10px; margin: 5px; }
+.booked { background: red; color: white; }

@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h2>Admin Dashboard</h2>
+    <a href="/admin/add-movie" class="btn btn-primary">Add New Movie</a>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Language</th>
+          <th>Duration (mins)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (movies && movies.length> 0) { %>
+          <% movies.forEach(movie=> { %>
+            <tr>
+              <td><strong>
+                  <%= movie.title %>
+                </strong></td>
+              <td>
+                <%= movie.language %>
+              </td>
+              <td>
+                <%= movie.duration %>
+              </td>
+              <td>
+                <div style="display: flex; gap: 10px;">
+                  <a href="/admin/edit-movie/<%= movie._id %>" class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem;">Edit</a>
+                  <form action="/admin/delete-movie/<%= movie._id %>" method="POST" style="margin: 0;">
+                    <button type="submit" class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem; background-color: #dc3545; border-color: #dc3545;">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="4" style="text-align: center;">No movies found.</td>
+                </tr>
+                <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('../partials/footer') %>

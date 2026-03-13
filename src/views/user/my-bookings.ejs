@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+    <h1 style="margin-bottom: 30px;">My Tickets</h1>
+
+    <div class="table-container">
+        <% if (bookings && bookings.length> 0) { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Movie</th>
+                        <th>Theatre & Time</th>
+                        <th>Seats</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% bookings.forEach(b=> { %>
+                        <tr>
+                            <td><strong>
+                                    <%= b.show.movie.title %>
+                                </strong></td>
+                            <td>
+                                <%= b.show.theatre.name %><br>
+                                    <span style="font-size: 0.8rem; color: #888;">
+                                        <%= new Date(b.show.showTime).toLocaleString() %>
+                                    </span>
+                            </td>
+                            <td>
+                                <%= b.seats.join(', ') %></td>
+                        <td>₹<%= b.totalAmount %></td>
+                        <td><form action="/booking/cancel/<%= b._id %>" method="POST">
+        <button class="delete-btn">Cancel Ticket</button>
+    </form></td>
+                        <td>
+                            <span class="badge <%= b.paymentStatus.toLowerCase() %>">
+                                <%= b.paymentStatus %>
+                            </span>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <div style="padding: 40px; text-align: center;">
+            <p>You haven' t booked any tickets yet.</p>
+                                    <a href="/" class="btn btn-primary" style="margin-top: 15px;">Browse Movies</a>
+    </div>
+    <% } %>
+        </div>
+
+        <%- include('../partials/footer') %>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cineplex | Premium Movie Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <a href="/">CINEPLEX<span style="color:var(--primary-accent);">.</span></a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="/">Movies</a></li>
+        <% if (locals.user) { %>
+          <li><a href="/booking/my-bookings">My Tickets</a></li>
+          <% if (locals.user.role==='admin' ) { %>
+            <li><a href="/admin/dashboard" style="color: #f1c40f;">Movies</a></li>
+            <li><a href="/admin/theatres" style="color: #f1c40f;">Theatres</a></li>
+            <li><a href="/admin/screens" style="color: #f1c40f;">Screens</a></li>
+            <li><a href="/admin/show" style="color: #f1c40f;">Shows</a></li>
+            <% } %>
+              <li><a href="/auth/logout" class="btn btn-outline" style="padding: 5px 15px;">Logout</a></li>
+              <% } else { %>
+                <li><a href="/auth/login">Login</a></li>
+                <li><a href="/auth/register" class="btn btn-primary" style="padding: 5px 15px;">Register</a></li>
+                <% } %>
+      </ul>
+    </nav>
+  </header>
+  <main>
